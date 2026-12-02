@@ -21,7 +21,7 @@ import { BrandButton } from "./components/brand-button";
 import { FloatingMotifs } from "./components/floating-motifs";
 import { ManagedHeroBanner } from "./components/managed-hero-banner";
 import { OpportunityBanners } from "./components/opportunity-banners";
-import { ProductCarousel } from "./components/product-carousel";
+import { ProductCard } from "./components/product-card";
 import { SiteFooter } from "./components/site-footer";
 import { SiteHeader } from "./components/site-header";
 import { featuredProducts, products } from "./data/products";
@@ -286,7 +286,11 @@ export default function Home() {
             </div>
             <BrandButton href="/produto" variant="outline">Ver todos os produtos</BrandButton>
           </div>
-          <ProductCarousel products={featuredProducts} className="mt-7" />
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {products.map((product, index) => (
+              <ProductCard key={product.slug} product={product} index={index} />
+            ))}
+          </div>
 
         </div>
       </section>

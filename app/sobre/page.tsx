@@ -19,10 +19,10 @@ import { BrandButton } from "../components/brand-button";
 import { FloatingMotifs } from "../components/floating-motifs";
 import { OpportunityBanners } from "../components/opportunity-banners";
 import { PhotoRotator, type RotatingPhoto } from "../components/photo-rotator";
-import { ProductCarousel } from "../components/product-carousel";
+import { ProductCard } from "../components/product-card";
 import { SiteFooter } from "../components/site-footer";
 import { SiteHeader } from "../components/site-header";
-import { featuredProducts } from "../data/products";
+import { featuredProducts, products } from "../data/products";
 import essencePair from "../../fotos-sobre/cachorro-gato.jpg";
 import essenceDog from "../../fotos-sobre/cahorro.jpg";
 import essenceFriends from "../../fotos-sobre/gato-cachorro.jpg";
@@ -350,7 +350,11 @@ export default function AboutPage() {
             </div>
             <BrandButton href="/produto" variant="outline">Ver todos os produtos</BrandButton>
           </div>
-          <ProductCarousel products={featuredProducts} className="mt-8" />
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {products.map((product, index) => (
+              <ProductCard key={product.slug} product={product} index={index} />
+            ))}
+          </div>
         </div>
       </section>
 

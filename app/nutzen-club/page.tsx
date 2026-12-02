@@ -18,11 +18,11 @@ import {
 } from "lucide-react";
 import { BrandButton } from "../components/brand-button";
 import { FloatingMotifs } from "../components/floating-motifs";
-import { ProductCarousel } from "../components/product-carousel";
+import { ProductCard } from "../components/product-card";
 import { SiteFooter } from "../components/site-footer";
 import { SiteHeader } from "../components/site-header";
 import { SubscriptionApplication } from "../components/subscription-application";
-import { featuredProducts } from "../data/products";
+import { featuredProducts, products } from "../data/products";
 import clubPets from "../../public/images/hero-pets-v3.png";
 import kitPets from "../../fotos-sobre/cachorro-gato.jpg";
 import clubCat from "../../fotos-sobre/Gato-02.webp";
@@ -154,7 +154,14 @@ export default function NutzenClubPage() {
       </section>
 
       <section id="produtos-club" className="scroll-mt-24 bg-[#F5EFF8] px-5 py-16 sm:px-8 sm:py-24">
-        <div className="mx-auto max-w-[1240px]"><div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between"><div><p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#3E1255]">Escolha sua nutrição</p><h2 className="mt-3 text-3xl font-black text-[#123F55] sm:text-5xl">Produtos para assinar.</h2><p className="mt-4 max-w-xl text-sm leading-7 text-slate-600">Combine as linhas disponíveis conforme a fase e as necessidades do seu pet.</p></div><Link href="/produto" className="group flex items-center gap-2 text-sm font-black text-[#3E1255]">Ver todas as linhas <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-2" /></Link></div><ProductCarousel products={featuredProducts} className="mt-8" /></div>
+        <div className="mx-auto max-w-[1240px]">
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between"><div><p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#3E1255]">Escolha sua nutrição</p><h2 className="mt-3 text-3xl font-black text-[#123F55] sm:text-5xl">Produtos para assinar.</h2><p className="mt-4 max-w-xl text-sm leading-7 text-slate-600">Combine as linhas disponíveis conforme a fase e as necessidades do seu pet.</p></div><Link href="/produto" className="group flex items-center gap-2 text-sm font-black text-[#3E1255]">Ver todas as linhas <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-2" /></Link></div>
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {products.map((product, index) => (
+              <ProductCard key={product.slug} product={product} index={index} />
+            ))}
+          </div>
+        </div>
       </section>
 
       <section id="controle" className="relative scroll-mt-24 overflow-hidden bg-[#3E1255] px-5 py-14 text-white sm:px-8 sm:py-20">
